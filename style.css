@@ -38,6 +38,16 @@ h3{font:600 18px/1.35 Inter,system-ui,sans-serif;margin:0 0 4px}
 .tl .when{font:500 14.5px/1.6 Inter,system-ui,sans-serif;color:var(--mute)}
 .tl .what b{font-weight:600}
 .tl .what span{display:block;color:var(--mute);font-size:16px}
+.paper{padding:16px 0;border-bottom:1px solid var(--line)}
+.paper h3{font:600 19px/1.4 "Source Serif 4",Georgia,serif;margin:0 0 4px}
+.paper .co{margin:0;color:var(--mute);font-size:16px}
+.paper .pnote{margin:4px 0 0;font:500 14px/1.5 Inter,system-ui,sans-serif;color:var(--accent2)}
+.paper details{margin-top:8px}
+.paper summary{cursor:pointer;font:600 14px/1.5 Inter,system-ui,sans-serif;color:var(--accent);width:max-content}
+.paper details p{margin:8px 0 0;font-size:16px;color:var(--ink);text-align:justify;hyphens:auto}
+.bul{margin:4px 0 14px 168px;padding-left:1.1em;color:var(--mute);font-size:16px}
+.bul li{margin:2px 0}
+@media (max-width:700px){.bul{margin-left:0}}
 .note{font:14px/1.6 Inter,system-ui,sans-serif;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font:14px/1.7 Inter,system-ui,sans-serif;color:var(--mute)}
 @media (max-width:700px){.hero{grid-template-columns:1fr;gap:22px}.photo{width:140px}.tl li{grid-template-columns:1fr;gap:2px}main{padding-top:30px}}
