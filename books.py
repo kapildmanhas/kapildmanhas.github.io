@@ -1,5 +1,5 @@
 # All books shown on the website. Edit here, then run: python3 build.py
-COURSE = 'https://kapildmanhas.github.io/DSGE-Daily/'
+COURSE = 'course-dsge.html'
 BSE = ('Independent lecture notes structured around the syllabus of the Barcelona School of Economics Executive Education course of the same name; '
        'not official BSE course material.')
 
@@ -51,12 +51,16 @@ BOOKS = [
   dict(t='Panel Data Econometrics', sub='Theory, Derivations, Worked Problems and Applications in Stata, R and Python', pages='1,658 pages', lvl='MRes and PhD', c='#1b4332',
        d='Fixed effects, first differences, random effects, Hausman, Mundlak and Chamberlain, cluster-robust and bootstrap inference, multi-way effects, unbalanced panels and panel IV, with applications in Stata, R and Python.'),
  ]),
- ('Lecture notes in macroeconometrics', [
+ ('Lecture notes in econometrics', [
+  dict(t='Nonparametric Methods and Distributional Analysis: A Primer', sub='Kernels, Local Regression, Quantile Regression and Quantile Treatment Effects', pages='410 pages', lvl='Graduate', c='#4a3b2a', d='Study notes on kernel density and regression estimation, local polynomial and local linear methods, regression discontinuity, quantile regression, recentered influence functions, distributional decompositions and quantile treatment effects. Companion study notes to the Barcelona School of Economics course 25P042, Topics in Applied Econometrics; not official BSE course material.'),
   dict(t='Bayesian Macroeconometrics', sub='Bayesian VARs, Time-Varying Parameters, Stochastic Volatility, Large Models and Density Forecasting', pages='434 pages', lvl='PhD', c='#2a3d66', d='Lecture notes with complete derivations, worked examples, exercises and MATLAB implementations. ' + BSE),
   dict(t='Identifying Dynamic Causal Effects in Macroeconomics', sub='Structural VARs, Dynamic Factor Models, External Instruments, LP-IV and Nonlinear Models', pages='391 pages', lvl='PhD', c='#5a2a27', d='Representations, identification and inference, with complete derivations, worked examples, exercises and MATLAB implementations. ' + BSE),
   dict(t='Local Projections in Macroeconomics', sub='Estimation, Inference, Identification and Extensions', pages='263 pages', lvl='PhD', c='#34495e', d='HAC and lag-augmented inference, LP-IV, state dependence, panel local projections, Kitagawa–Oaxaca–Blinder decompositions, and smooth, Bayesian and time-varying local projections. ' + BSE),
   dict(t='Nowcasting and Forecasting with High-Frequency Real-Time Data', sub='Mixed Frequencies, State Space and the Data Flow', pages='127 pages', lvl='PhD', c='#3a5a40', d='Real-time data and revisions, bridge equations, MIDAS, the Kalman filter, dynamic factor models, news, trackers, turning points and machine learning. ' + BSE),
   dict(t='Introduction to Forecasting with Machine Learning', sub='From Linear Benchmarks to Trees, Kernels and Neural Networks', pages='213 pages', lvl='PhD', c='#6b2d5c', d='Evaluation, shrinkage, factors, forests, boosting, Gaussian processes, deep learning, density forecasts, interpretability and text. ' + BSE),
+ ]),
+ ('Languages', [
+  dict(t='Saṃskṛtam: Sanskrit from Zero to Advanced', sub='A complete course in forty chapters', pages='235 pages', lvl='Beginner to advanced', c='#8c3b12', d='Sanskrit from the first letter of Devanagari to reading the Bhagavad Gītā, Kālidāsa and the Upaniṣads in the original: grammar explained clearly, essential vocabulary, dialogues, readings, verb tables, a glossary and hundreds of exercises with answers, in five levels.'),
  ]),
  ('The digital economy', [
   dict(t='Digital Economy, Data and AI', sub='Platforms · Analytics · AI · FinTech · Intellectual Property', pages='456 pages', lvl='Master’s', c='#1d3557',
@@ -73,7 +77,7 @@ def cover(b):
 
 def book_card(b):
     link = f'<div class="btns"><a class="btn ghost" href="{b["link"][0]}">{b["link"][1]}</a></div>' if b.get('link') else ''
-    return (f'<article class="book">{cover(b)}<div><p class="kicker">{b["lvl"]} · {b["pages"]}</p><h3>{b["t"]}</h3>'
+    return (f'<article class="book">{cover(b)}<div><p class="kicker">Book / Lecture notes · {b["lvl"]} · {b["pages"]}</p><h3>{b["t"]}</h3>'
             f'<p class="bsub">{b["sub"]}</p><p>{b["d"]}</p>{link}</div></article>')
 
 def shelf():
@@ -84,7 +88,7 @@ def books_page():
     idx = ''.join(f'<a href="#b{i}">{g}</a>' for i, (g, _) in enumerate(BOOKS))
     groups = ''.join(f'<div class="areahead" id="b{i}"><h2>{g}</h2><span>{len(bs)}</span></div><div class="books">'
                      + ''.join(book_card(b) for b in bs) + '</div>' for i, (g, bs) in enumerate(BOOKS))
-    return f'''<div class="pagehead"><div class="wrap"><p class="eyebrow">Books</p><h1>Books and lecture notes</h1><p>{N_BOOKS} textbooks, primers and doctoral lecture notes in macroeconomics, money and central banking, banking and finance, international economics, mathematics and econometrics, and the digital economy, each with worked examples and solved exercises.</p></div></div>
+    return f'''<div class="pagehead"><div class="wrap"><p class="eyebrow">Textbooks and lecture notes</p><h1>Textbooks and Lecture Notes</h1><p>{N_BOOKS} textbooks, primers and doctoral lecture notes in macroeconomics, money and central banking, banking and finance, international economics, mathematics and econometrics, and the digital economy, each with worked examples and solved exercises.</p></div></div>
 <section style="padding-top:40px"><div class="wrap">
   <nav class="tindex noprint">{idx}</nav>
   {groups}
