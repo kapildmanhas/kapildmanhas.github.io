@@ -253,3 +253,6 @@ p{margin:0 0 1em}
 .cstats b{font-weight:700}
 .cbody .btns{margin-top:auto}
 @media (max-width:900px){.clist{grid-template-columns:1fr}}
+.cprice{font:14px/1.5 var(--sans);color:var(--muted);margin:10px 0 0}
+.cprice b{color:var(--ink)}
+.ccard .btns{flex-wrap:wrap}
