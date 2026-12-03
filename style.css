@@ -1,0 +1,42 @@
+/* Kapil D. Manhas: personal academic website */
+:root{--bg:#fbfaf7;--paper:#ffffff;--ink:#1b1d21;--mute:#5c636b;--line:#e3e0d8;--accent:#0b5d63;--accent2:#b7791f;--soft:#eef4f3}
+@media (prefers-color-scheme:dark){:root{--bg:#111416;--paper:#171b1e;--ink:#e8ecee;--mute:#9aa6ab;--line:#2a3236;--accent:#5fc0c6;--accent2:#e3b061;--soft:#16282a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,18px)}
+header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.name{font:600 21px/1.2 "Source Serif 4",Georgia,serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:4px;flex-wrap:wrap;font:500 15px/1 Inter,system-ui,sans-serif}
+nav a{color:var(--mute);text-decoration:none;padding:9px 12px;border-radius:8px}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a.on{color:var(--accent);background:var(--soft)}
+main{padding:44px 0 64px}
+h1{font:600 clamp(30px,4.5vw,42px)/1.12 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:600 24px/1.25 "Source Serif 4",Georgia,serif;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font:600 18px/1.35 Inter,system-ui,sans-serif;margin:0 0 4px}
+.lead{font-size:19px;color:var(--mute);margin:0 0 6px}
+.hero{display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:start}
+.photo{width:200px;aspect-ratio:4/5;border-radius:14px;background:linear-gradient(150deg,var(--accent),#073b3f);display:grid;place-items:center;color:#fff;font:600 54px/1 "Source Serif 4",Georgia,serif;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{font:500 13.5px/1 Inter,system-ui,sans-serif;padding:7px 11px;border-radius:20px;background:var(--soft);color:var(--accent)}
+.contact{font:15px/1.7 Inter,system-ui,sans-serif;color:var(--mute);margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.card p{margin:6px 0 10px;color:var(--mute);font-size:16px}
+.card .kicker{font:600 12px/1 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--accent2);margin:0 0 10px}
+.btn{display:inline-block;font:600 14.5px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none}
+.btn:hover{color:#fff;opacity:.9}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .when{font:500 14.5px/1.6 Inter,system-ui,sans-serif;color:var(--mute)}
+.tl .what b{font-weight:600}
+.tl .what span{display:block;color:var(--mute);font-size:16px}
+.note{font:14px/1.6 Inter,system-ui,sans-serif;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font:14px/1.7 Inter,system-ui,sans-serif;color:var(--mute)}
+@media (max-width:700px){.hero{grid-template-columns:1fr;gap:22px}.photo{width:140px}.tl li{grid-template-columns:1fr;gap:2px}main{padding-top:30px}}
