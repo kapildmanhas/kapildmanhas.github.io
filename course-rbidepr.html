@@ -2136,12 +2136,12 @@ const weekStrip = cur => `<div class="wstrip noprint">${WEEKS.map(w => `<a href=
 /* Home: all fifteen weeks as clickable cards. */
 function viewWeeks() {
   paint(`<h1>${C.title}</h1>
-    ${C.total && C.total > NW ? `<div class="card"><b>Course in progress.</b> ${NW} of ${C.total} weeks are ready; the remaining weeks are added as they are completed, and buyers get every new week at no extra cost.</div>` : ''}
-    ${C.locked && !DSGE.unlocked ? `<div class="card paybar"><div><b>Weeks 1–${C.free} are free.</b> Unlock all ${NW} weeks, every lesson, solved problem and question, for a one-time ₹${C.price}.</div><a class="btnlink" href="#unlock">Unlock the full course</a></div>` : ''}
+    ${C.total && C.total > NW ? `<div class="card"><b>Course in progress.</b> ${NW} of ${C.total} weeks are ready; the remaining weeks are added as they are completed, as they are completed.</div>` : ''}
+    ${C.locked && !DSGE.unlocked ? `<div class="card paybar"><div><b>${C.free > 1 ? 'Weeks 1–' + C.free + ' are' : 'Week 1 is'} open to everyone.</b> The other weeks open with an access code.</div><a class="btnlink" href="#unlock">Enter access code</a></div>` : ''}
     <p class="sub">${NW} weeks built from <i>${C.book}</i>, each on its own page with the full material: theory, worked examples, solved problems at three levels with complete solutions, applications, and questions with answers. Click a week to open it.</p>
     <div class="wgrid">${WEEKS.map(w => { const ns = w.lessons.reduce((t, l) => t + l.solved.length, 0), nq = BANK.filter(q => q.week === w.week).length;
       if (w.locked) { const lt = (C.lessonTitles || {})[w.week] || [];
-        return `<a class="wcard locked" href="#week-${w.week}"><span class="wnum">Week ${w.week} · 🔒</span><b>${esc(w.title)}</b><ol>${lt.map(t => `<li>${esc(t)}</li>`).join('')}</ol><span class="wmeta">Included in the full course · ₹${C.price}</span></a>`; }
+        return `<a class="wcard locked" href="#week-${w.week}"><span class="wnum">Week ${w.week} · 🔒</span><b>${esc(w.title)}</b><ol>${lt.map(t => `<li>${esc(t)}</li>`).join('')}</ol><span class="wmeta">Opens with an access code</span></a>`; }
       return `<a class="wcard" href="#week-${w.week}"><span class="wnum">Week ${w.week}${C.locked && !DSGE.unlocked ? ' · Free' : ''}</span><b>${esc(w.title)}</b><span class="wch">${esc(w.chapters || '')}</span>
         <ol>${w.lessons.map(l => `<li>${esc(l.title)}</li>`).join('')}</ol><span class="wmeta">${w.lessons.length} lessons · ${ns} solved problems · ${nq} questions</span></a>`; }).join('')}</div>
     <p class="hint">Prefer one long page? <a href="#book">Open all ${C.locked && !DSGE.unlocked ? 'free' : NW} weeks on a single page</a>.</p>`);
@@ -2302,12 +2302,11 @@ function viewUnlock(w) {
   const lt = w ? ((C.lessonTitles || {})[w.week] || []) : [];
   app.innerHTML = `<p class="noprint" style="margin:0 0 8px"><a href="#weeks">‹ All weeks</a></p>
     ${w ? `<p class="lab">Week ${w.week} · full course</p><h1>Week ${w.week}: ${esc(w.title)}</h1>${lt.length ? `<ol class="tex">${lt.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}` : `<h1>Unlock ${esc(C.title)}</h1>`}
-    <div class="card"><p class="lab">Full course · one-time payment</p><div class="ttl">All ${NW} weeks for ₹${C.price}</div>
-      <p style="margin:6px 0 14px">Weeks 1–${C.free} are free. The full course opens every week: all lessons, worked examples, solved problems with complete solutions, practice questions, timed tests and progress tracking.</p>
-      <div class="row">${C.pay ? `<a class="btnlink" href="${C.pay}" target="_blank" rel="noopener">Pay ₹${C.price} and get the access code</a>` : `<span class="hint">Online payment is being set up. To buy now, write to kapildevmanhas@gmail.com.</span>`}</div>
-      <p class="lab" style="margin-top:18px">Already paid? Enter your access code</p>
+    <div class="card"><p class="lab">Full course</p><div class="ttl">All ${NW} weeks</div>
+      <p style="margin:6px 0 14px">${C.free > 1 ? 'Weeks 1–' + C.free + ' are' : 'Week 1 is'} open to everyone. An access code opens every week: all lessons, worked examples, solved problems with complete solutions, practice questions, timed tests and progress tracking.</p>
+      <p class="lab" style="margin-top:18px">Enter your access code</p>
       <div class="row"><input id="ucode" autocomplete="off" spellcheck="false" placeholder="e.g. KDM-XXXX-XXXX" style="font:600 16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-width:0;flex:1;max-width:320px"><button id="ubtn">Unlock</button></div>
-      <p class="hint" id="umsg">The code is shown on the payment confirmation page and in the receipt email. It unlocks the course in this browser.</p></div>`;
+      <p class="hint" id="umsg">The code unlocks the course in this browser.</p></div>`;
   const go = async () => { const m = document.getElementById('umsg'), c = document.getElementById('ucode').value; if (!c.trim()) return;
     m.textContent = 'Checking…'; if (await DSGE.unlock(c)) { m.textContent = 'Unlocked. Loading the full course…'; location.reload(); } else m.textContent = 'That code is not correct. Check it and try again.'; };
   document.getElementById('ubtn').onclick = go; document.getElementById('ucode').onkeydown = e => { if (e.key === 'Enter') go(); };
